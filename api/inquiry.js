@@ -16,6 +16,9 @@ module.exports = async (req, res) => {
     topic: String(topic).trim(),
     message: String(message || '').trim()
   });
-  if (error) return res.status(500).json({ error: '상담 신청을 저장하지 못했습니다.' });
+  if (error) {
+    console.error('Supabase inquiry insert failed', { code: error.code, message: error.message, details: error.details });
+    return res.status(500).json({ error: '상담 신청을 저장하지 못했습니다.' });
+  }
   return res.status(201).json({ ok: true });
 };
