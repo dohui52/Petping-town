@@ -8,7 +8,7 @@ const siteKeys=Object.keys(sites);
 const siteTrack=document.querySelector('.site-slider-track');
 let activeSiteIndex=0, siteTimer;
 const setSite=(key)=>{const s=sites[key];activeSiteIndex=siteKeys.indexOf(key);document.querySelectorAll('.site-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.site===key));siteTrack.style.transform=`translateX(-${activeSiteIndex * 33.333}%)`;document.querySelector('#siteName').textContent=s.name;document.querySelector('#siteMeta').textContent=s.meta;document.querySelector('#siteEyebrow').textContent=s.eyebrow;document.querySelector('#siteTitle').innerHTML=s.title;document.querySelector('#siteDescription').textContent=s.desc;document.querySelector('#siteList').innerHTML=s.list.map(x=>`<li>${x}</li>`).join('');};
-const startSiteTimer=()=>{clearInterval(siteTimer);siteTimer=setInterval(()=>setSite(siteKeys[(activeSiteIndex+1)%siteKeys.length]),4500)};
+const startSiteTimer=()=>{clearInterval(siteTimer);siteTimer=setInterval(()=>setSite(siteKeys[(activeSiteIndex+1)%siteKeys.length]),3000)};
 document.querySelectorAll('.site-tabs button').forEach(btn=>btn.addEventListener('click',()=>{setSite(btn.dataset.site);startSiteTimer();}));
 document.querySelector('.site-photo').addEventListener('mouseenter',()=>clearInterval(siteTimer));
 document.querySelector('.site-photo').addEventListener('mouseleave',startSiteTimer);
