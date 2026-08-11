@@ -8,7 +8,7 @@ header{height:82px;display:flex;align-items:center;justify-content:space-between
 .brand em{font-family:Pretendard;font-style:normal;font-size:9px;letter-spacing:2px;margin-left:3px}
 nav{display:flex;gap:31px}
 nav a{font-size:14px;text-decoration:none;color:#35453b}
-.header-cta,.primary,.form-submit{border:0;background:#c96f3d;color:white;padding:14px 19px;font-weight:700;font-family:inherit;cursor:pointer}
+.header-cta,.primary,.form-submit{border:0;background:#c96f3d;color:white;padding:14px 19px;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-block}
 .header-cta{font-size:13px}
 .header-cta span,.primary span,.form-submit span{margin-left:18px}
 .hero{height:min(735px,calc(100vh - 116px));min-height:560px;position:relative;color:white;overflow:hidden}
@@ -60,7 +60,7 @@ nav a{font-size:14px;text-decoration:none;color:#35453b}
 .site-info ul{list-style:none;padding:0;margin:23px 0}
 .site-info li{font-size:12px;margin:10px 0}
 .site-info li:before{content:'✓';color:#c26b3d;margin-right:9px}
-.outline{border:1px solid #b76a42;background:transparent;color:#a6532e;padding:13px 15px;font:700 12px Pretendard;cursor:pointer}
+.outline{border:1px solid #b76a42;background:transparent;color:#a6532e;padding:13px 15px;font:700 12px Pretendard;cursor:pointer;text-decoration:none;display:inline-block}
 .outline span{margin-left:25px}
 .income{background:#204034;color:white;padding:105px max(5%,calc((100% - 1080px)/2));display:grid;grid-template-columns:1.15fr .85fr;gap:85px;align-items:center}
 .income h2{font-size:35px;line-height:1.65;margin:0}
@@ -69,8 +69,8 @@ nav a{font-size:14px;text-decoration:none;color:#35453b}
 .income-card p{font:20px/1.55 'Nanum Myeongjo';margin:16px 0}
 .income-card strong{font-size:13px;line-height:1.65;display:block}
 .income-card small{display:block;color:#68736b;font-size:11px;line-height:1.6;margin:20px 0}
-.income-card button{border:0;border-bottom:1px solid #bf6b3b;background:none;color:#a54f2c;padding:8px 0;font:700 12px Pretendard;cursor:pointer}
-.income-card button span{margin-left:20px}
+.income-card .call-link{border:0;border-bottom:1px solid #bf6b3b;background:none;color:#a54f2c;padding:8px 0;font:700 12px Pretendard;cursor:pointer;text-decoration:none;display:inline-block}
+.income-card .call-link span{margin-left:20px}
 .visit{display:grid;grid-template-columns:1fr 1fr}
 .visit-photo{min-height:560px;background:linear-gradient(rgba(107,54,18,.14),rgba(107,54,18,.14)),url('https://images.pexels.com/photos/6301982/pexels-photo-6301982.jpeg?auto=compress&cs=tinysrgb&w=1400') center/cover}
 .visit-copy{padding:100px 14%;background:#eeede6}
@@ -81,7 +81,8 @@ nav a{font-size:14px;text-decoration:none;color:#35453b}
 .contact h2{font-size:37px;line-height:1.45}
 .contact-intro>p:not(.eyebrow){font-size:14px;line-height:1.8;color:#fff2e5}
 .contact-details{border-top:1px solid rgba(255,255,255,.45);margin-top:41px;padding-top:17px;display:flex;flex-direction:column;gap:11px;font-size:12px}
-.contact-details b{margin-left:15px;font-weight:500}
+.contact-details b,.contact-details .phone-link{margin-left:15px;font-weight:500}
+.contact-details .phone-link{color:inherit;text-decoration:none}
 form{display:flex;flex-direction:column;gap:17px}
 form label{font-size:11px;letter-spacing:.04em;font-weight:700}
 input,select,textarea{border:0;border-bottom:1px solid rgba(255,255,255,.7);background:transparent;width:100%;padding:10px 0;color:white;font:14px Pretendard;outline:none}
