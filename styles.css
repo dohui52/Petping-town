@@ -2,7 +2,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;color:#202c25;font-family:Pretendard,Arial,sans-serif;background:#fbfaf6}
 .notice{height:34px;background:#1d392e;color:#dce8d4;display:flex;justify-content:space-between;align-items:center;padding:0 5%;font-size:11px;letter-spacing:.04em}
-.notice b{color:#f5ca75;font-weight:500}
+.notice .notice-cta{color:#f5ca75;font-weight:500;text-decoration:none}
 header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#fbfaf6;position:sticky;top:0;z-index:10}
 .brand{font-family:'DM Serif Display',serif;font-size:29px;color:#1d392e;text-decoration:none;letter-spacing:-1px}
 .brand em{font-family:Pretendard;font-style:normal;font-size:9px;letter-spacing:2px;margin-left:3px}
