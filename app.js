@@ -4,7 +4,15 @@ const sites = {
   corner: { name:'코너 C · 패밀리', meta:'바다 측면 / 125평', eyebrow:'ROOM FOR EVERY MEMORY', title:'가족의 웃음이<br>가장 넉넉하게 머무는 곳', desc:'펫핑타운에서 가장 넓은 마당을 가진 코너 사이트입니다. 캠핑 장비와 카라반, 아이들의 놀이 공간까지 여유롭게 채울 수 있습니다.', list:['125평 넉넉한 대지','카바나 설치 가능','독립 진입 동선'], image:"url('https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1200&q=85') center/cover" }
 };
 document.querySelectorAll('[data-scroll]').forEach(btn=>btn.addEventListener('click',()=>document.querySelector(btn.dataset.scroll).scrollIntoView({behavior:'smooth'})));
-document.querySelectorAll('.site-tabs button').forEach(btn=>btn.addEventListener('click',()=>{const s=sites[btn.dataset.site];document.querySelectorAll('.site-tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelector('.site-photo').style.background=s.image;document.querySelector('#siteName').textContent=s.name;document.querySelector('#siteMeta').textContent=s.meta;document.querySelector('#siteEyebrow').textContent=s.eyebrow;document.querySelector('#siteTitle').innerHTML=s.title;document.querySelector('#siteDescription').textContent=s.desc;document.querySelector('#siteList').innerHTML=s.list.map(x=>`<li>${x}</li>`).join('');}));
+const siteKeys=Object.keys(sites);
+const siteTrack=document.querySelector('.site-slider-track');
+let activeSiteIndex=0, siteTimer;
+const setSite=(key)=>{const s=sites[key];activeSiteIndex=siteKeys.indexOf(key);document.querySelectorAll('.site-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.site===key));siteTrack.style.transform=`translateX(-${activeSiteIndex * 33.333}%)`;document.querySelector('#siteName').textContent=s.name;document.querySelector('#siteMeta').textContent=s.meta;document.querySelector('#siteEyebrow').textContent=s.eyebrow;document.querySelector('#siteTitle').innerHTML=s.title;document.querySelector('#siteDescription').textContent=s.desc;document.querySelector('#siteList').innerHTML=s.list.map(x=>`<li>${x}</li>`).join('');};
+const startSiteTimer=()=>{clearInterval(siteTimer);siteTimer=setInterval(()=>setSite(siteKeys[(activeSiteIndex+1)%siteKeys.length]),4500)};
+document.querySelectorAll('.site-tabs button').forEach(btn=>btn.addEventListener('click',()=>{setSite(btn.dataset.site);startSiteTimer();}));
+document.querySelector('.site-photo').addEventListener('mouseenter',()=>clearInterval(siteTimer));
+document.querySelector('.site-photo').addEventListener('mouseleave',startSiteTimer);
+setSite('ocean');startSiteTimer();
 const toast=document.querySelector('#toast');
 const showToast=(message)=>{toast.firstChild.textContent=message+' ';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),5000)};
 document.querySelector('#inquiryForm').addEventListener('submit',async e=>{
