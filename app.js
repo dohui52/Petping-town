@@ -13,19 +13,3 @@ document.querySelectorAll('.site-tabs button').forEach(btn=>btn.addEventListener
 document.querySelector('.site-photo').addEventListener('mouseenter',()=>clearInterval(siteTimer));
 document.querySelector('.site-photo').addEventListener('mouseleave',startSiteTimer);
 setSite('ocean');startSiteTimer();
-const toast=document.querySelector('#toast');
-const showToast=(message)=>{toast.firstChild.textContent=message+' ';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),5000)};
-document.querySelector('#inquiryForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const form=e.target, button=form.querySelector('button[type="submit"]');
-  const data=Object.fromEntries(new FormData(form));
-  button.disabled=true; button.textContent='신청을 보내는 중...';
-  try {
-    const response=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    const result=await response.json();
-    if(!response.ok) throw new Error(result.error);
-    form.reset(); showToast('상담 신청이 접수되었습니다. 곧 연락드릴게요!');
-  } catch(error) { showToast(error.message || '잠시 후 다시 시도해주세요.'); }
-  finally { button.disabled=false; button.innerHTML='상담 신청 보내기 <span>→</span>'; }
-});
-toast.querySelector('button').onclick=()=>toast.classList.remove('show');
